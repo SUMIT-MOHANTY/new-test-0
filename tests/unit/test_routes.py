@@ -1,20 +1,31 @@
-import unittest
-from app.main import app
+import pytest
+from app import create_app
+import json
 
-class TestRoutes(unittest.TestCase):
-    def setUp(self):
-        self.app = app.test_client()
-        self.app.testing = True
+@pytest.fixture
+def client():
+    """Create a test client for the app."""
+    app = create_app({"TESTING": True})
+    with app.test_client() as client:
+        yield client
 
-    def test_home_route(self):
-        response = self.app.get('/')
-        self.assertEqual(response.status_code, 200)
-        self.assertIn(b'Welcome', response.data)
+def test_home_route(client):
+    """Test the home route."""
+    response = client.get('/')
+    assert response.status_code == 200
+    data = json.loads(response.data)
+    assert data["status"] == "success"
 
-    def test_about_route(self):
-        response = self.app.get('/about')
-        self.assertEqual(response.status_code, 200)
-        self.assertIn(b'About', response.data)
+def test_health_check(client):
+    """Test the health check endpoint."""
+    response = client.get('/api/health')
+    assert response.status_code == 200
+    data = json.loads(response.data)
+    assert data["status"] == "healthy"
 
-if __name__ == '__main__':
-    unittest.main()
+def test_not_found_route(client):
+    """Test 404 error handler."""
+    response = client.get('/nonexistent-route')
+    assert response.status_code == 404
+    data = json.loads(response.data)
+    assert data["status"] == "error"

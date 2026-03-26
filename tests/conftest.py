@@ -1,30 +1,34 @@
 """
-Pytest configuration file for test fixtures
+Pytest configuration file for tests.
 """
-import pytest
 import os
 import sys
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from app.main import app as flask_app
+import pytest
+from pathlib import Path
+
+# Ensure the application root is in the Python path
+root_dir = Path(__file__).parent.parent
+sys.path.insert(0, str(root_dir))
+
+try:
+    from app.main import app as flask_app
+except ImportError as e:
+    print(f"Error importing app.main: {e}")
+    print(f"Current sys.path: {sys.path}")
+    raise
 
 @pytest.fixture
 def app():
-    """Create application for the tests"""
-    # Set test config here if needed
-    flask_app.config.update({
-        "TESTING": True,
-        "DEBUG": True,
-    })
-
-    # Return app to the tests
+    """
+    Flask app test fixture.
+    """
     return flask_app
 
 @pytest.fixture
 def client(app):
-    """Create a test client for the app"""
-    return app.test_client()
-
-@pytest.fixture
-def runner(app):
-    """Create a test CLI runner for the app"""
-    return app.test_cli_runner()
+    """
+    Flask test client fixture.
+    """
+    with app.test_client() as test_client:
+        with app.app_context():
+            yield test_client
