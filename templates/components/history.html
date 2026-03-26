@@ -1,0 +1,81 @@
+<!-- Conversation History Component -->
+<div class="history-container">
+    <div class="history-header">
+        <h2>Conversations</h2>
+        <button id="new-chat-btn" class="btn btn-primary">
+            <i class="fas fa-plus"></i> New Chat
+        </button>
+    </div>
+
+    <div class="history-search">
+        <div class="input-group">
+            <div class="input-group-prepend">
+                <span class="input-group-text">
+                    <i class="fas fa-search"></i>
+                </span>
+            </div>
+            <input type="text" id="history-search-input" class="form-control" placeholder="Search conversations">
+        </div>
+    </div>
+
+    <div id="history-list" class="history-list">
+        <!-- Conversation items will be populated by JavaScript -->
+        <div class="loading-spinner">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="history-footer">
+        <button id="clear-history-btn" class="btn btn-outline-danger btn-sm">
+            <i class="fas fa-trash-alt"></i> Clear All History
+        </button>
+    </div>
+</div>
+
+<script>
+    // Initialize history search functionality
+    document.addEventListener('DOMContentLoaded', () => {
+        const searchInput = document.getElementById('history-search-input');
+        if (searchInput) {
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const historyItems = document.querySelectorAll('.history-item');
+
+                historyItems.forEach(item => {
+                    const title = item.querySelector('.history-item-title').textContent.toLowerCase();
+                    if (title.includes(searchTerm)) {
+                        item.style.display = '';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        // Setup clear history button
+        const clearHistoryBtn = document.getElementById('clear-history-btn');
+        if (clearHistoryBtn) {
+            clearHistoryBtn.addEventListener('click', () => {
+                if (confirm('Are you sure you want to clear all conversation history? This action cannot be undone.')) {
+                    fetch('/api/conversations', {
+                        method: 'DELETE'
+                    }).then(response => {
+                        if (response.ok) {
+                            // Reload conversations
+                            window.historyManager.loadConversations();
+                            // Create a new conversation
+                            window.historyManager.createNewConversation();
+                        } else {
+                            alert('Failed to clear conversation history. Please try again.');
+                        }
+                    }).catch(error => {
+                        console.error('Error clearing history:', error);
+                        alert('An error occurred while clearing history.');
+                    });
+                }
+            });
+        }
+    });
+</script>

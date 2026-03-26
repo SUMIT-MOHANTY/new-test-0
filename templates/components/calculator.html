@@ -1,0 +1,65 @@
+<div class="calculator-container">
+  <div class="calculator">
+    <div class="calculator-display">
+      <div class="previous-operation" id="previous-operation"></div>
+      <div class="current-operation" id="current-operation">0</div>
+    </div>
+
+    <div class="calculator-buttons">
+      <!-- Scientific functions (hidden in basic mode) -->
+      <div class="scientific-functions" id="scientific-functions">
+        <button class="btn function" data-function="sin">sin</button>
+        <button class="btn function" data-function="cos">cos</button>
+        <button class="btn function" data-function="tan">tan</button>
+        <button class="btn function" data-function="log">log</button>
+        <button class="btn function" data-function="ln">ln</button>
+        <button class="btn function" data-function="sqrt"></button>
+        <button class="btn function" data-function="pow2">x</button>
+        <button class="btn function" data-function="pow">x^y</button>
+        <button class="btn function" data-function="pi"></button>
+        <button class="btn function" data-function="e">e</button>
+      </div>
+
+      <!-- Basic calculator buttons -->
+      <div class="calculator-keypad">
+        <button class="btn memory" data-action="memory-clear">MC</button>
+        <button class="btn memory" data-action="memory-recall">MR</button>
+        <button class="btn memory" data-action="memory-add">M+</button>
+        <button class="btn memory" data-action="memory-subtract">M-</button>
+
+        <button class="btn clear" data-action="clear">C</button>
+        <button class="btn clear-entry" data-action="clear-entry">CE</button>
+        <button class="btn backspace" data-action="backspace"></button>
+        <button class="btn operator" data-operator="/">/</button>
+
+        <button class="btn number" data-number="7">7</button>
+        <button class="btn number" data-number="8">8</button>
+        <button class="btn number" data-number="9">9</button>
+        <button class="btn operator" data-operator="*"></button>
+
+        <button class="btn number" data-number="4">4</button>
+        <button class="btn number" data-number="5">5</button>
+        <button class="btn number" data-number="6">6</button>
+        <button class="btn operator" data-operator="-">-</button>
+
+        <button class="btn number" data-number="1">1</button>
+        <button class="btn number" data-number="2">2</button>
+        <button class="btn number" data-number="3">3</button>
+        <button class="btn operator" data-operator="+">+</button>
+
+        <button class="btn toggle-sign" data-action="toggle-sign"></button>
+        <button class="btn number" data-number="0">0</button>
+        <button class="btn decimal" data-action="decimal">.</button>
+        <button class="btn equals" data-action="equals">=</button>
+      </div>
+    </div>
+
+    <div class="calculator-mode-toggle">
+      <label class="switch">
+        <input type="checkbox" id="calculator-mode-toggle">
+        <span class="slider"></span>
+      </label>
+      <span id="calculator-mode-label">Scientific Mode</span>
+    </div>
+  </div>
+</div>
