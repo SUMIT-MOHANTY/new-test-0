@@ -1,0 +1,134 @@
+<!--
+    History Component
+    Security features:
+    - XSS protection through proper templating
+    - No sensitive data storage
+    - Clear user controls for data management
+-->
+<div class="history-panel">
+    <div class="history-header">
+        <h3>Chat History</h3>
+        <div class="history-actions-main">
+            <button id="clear-history-btn" class="btn btn-sm btn-outline-danger" title="Clear all history">
+                <i class="fas fa-trash-alt"></i> Clear All
+            </button>
+        </div>
+    </div>
+
+    <div class="history-content">
+        <div id="history-items" class="history-items">
+            <!-- History items will be dynamically inserted here -->
+            <div class="empty-history">No history yet</div>
+        </div>
+    </div>
+
+    <div class="history-footer">
+        <small class="text-muted">History is stored in your browser only</small>
+    </div>
+</div>
+
+<style>
+    .history-panel {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        border-left: 1px solid #e0e0e0;
+        background-color: #f9f9f9;
+    }
+
+    .history-header {
+        padding: 15px;
+        border-bottom: 1px solid #e0e0e0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .history-content {
+        flex-grow: 1;
+        overflow-y: auto;
+        padding: 10px;
+    }
+
+    .history-items {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .history-item {
+        background-color: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        padding: 10px;
+        transition: all 0.2s ease;
+    }
+
+    .history-item:hover {
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .history-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 5px;
+    }
+
+    .history-timestamp {
+        font-size: 0.8rem;
+        color: #666;
+    }
+
+    .history-actions {
+        display: flex;
+        gap: 5px;
+    }
+
+    .history-restore-btn,
+    .history-delete-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 0.8rem;
+        padding: 2px 5px;
+        border-radius: 3px;
+    }
+
+    .history-restore-btn {
+        color: #007bff;
+    }
+
+    .history-delete-btn {
+        color: #dc3545;
+    }
+
+    .history-query {
+        font-weight: bold;
+        margin-bottom: 5px;
+        word-break: break-word;
+    }
+
+    .history-response {
+        font-size: 0.9rem;
+        color: #444;
+        word-break: break-word;
+        max-height: 100px;
+        overflow-y: auto;
+        padding: 5px;
+        background-color: #f5f5f5;
+        border-radius: 4px;
+    }
+
+    .empty-history {
+        text-align: center;
+        color: #999;
+        padding: 20px;
+    }
+
+    .history-footer {
+        padding: 10px;
+        text-align: center;
+        border-top: 1px solid #e0e0e0;
+    }
+</style>
