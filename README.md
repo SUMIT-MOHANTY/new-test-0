@@ -1,5 +1,5 @@
-# Scientific Calculator
-A web-based scientific calculator application built with Flask and JavaScript.
+# Flask Web Application
 
-## Project Structure Setup
-Initial repository structure has been created.
+This is a comprehensive Flask web application with a clean architecture, tests, and Docker deployment configuration.
+
+## Project Structure
