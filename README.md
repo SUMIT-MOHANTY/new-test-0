@@ -1,5 +1,6 @@
-# Scientific Calculator
-A web-based scientific calculator application built with Flask and JavaScript.
+# Agent Integration
 
-## Project Structure Setup
-Initial repository structure has been created.
+## Setup
+
+1. Install dependencies:
+echo 'Fix completed successfully'
